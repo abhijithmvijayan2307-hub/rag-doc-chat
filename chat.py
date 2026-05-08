@@ -43,7 +43,7 @@ def chat_loop(vectorstore):
         print(f"\n🤖 AI: {answer}\n")
 
         if sources:
-            print("📄 Sources:")
+            print(" Sources:")
             seen = set()
             for doc in sources:
                 src = doc.metadata.get("source", "unknown")

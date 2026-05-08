@@ -20,22 +20,22 @@ def load_documents(folder_path):
     return docs
 
 def ingest_docs(folder_path="./docs"):
-    print(f"📂 Loading documents from '{folder_path}'...")
+    print(f" Loading documents from '{folder_path}'...")
     documents = load_documents(folder_path)
 
     if not documents:
-        print("❌ No documents found. Add .pdf or .txt files to the docs/ folder.")
+        print(" No documents found. Add .pdf or .txt files to the docs/ folder.")
         return None
 
-    print(f"✅ Loaded {len(documents)} page(s). Splitting into chunks...")
+    print(f" Loaded {len(documents)} page(s). Splitting into chunks...")
 
     splitter = RecursiveCharacterTextSplitter(chunk_size=1000, chunk_overlap=150)
     chunks = splitter.split_documents(documents)
 
-    print(f"🔍 Creating embeddings for {len(chunks)} chunks...")
+    print(f" Creating embeddings for {len(chunks)} chunks...")
 
     embedding = SentenceTransformerEmbeddings(model_name="all-MiniLM-L6-v2")
     vectorstore = Chroma.from_documents(chunks, embedding, persist_directory=CHROMA_DIR)
 
-    print("✅ Vectorstore ready!\n")
+    print(" Vectorstore ready!\n")
     return vectorstore

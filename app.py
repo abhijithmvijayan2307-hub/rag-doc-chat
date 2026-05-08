@@ -10,7 +10,7 @@ from langchain_core.messages import HumanMessage, AIMessage
 
 load_dotenv()
 
-st.set_page_config(page_title="DocChat AI", page_icon="🧠", layout="wide")
+st.set_page_config(page_title="DocChat AI",  layout="wide")
 
 st.markdown("""
 <style>
@@ -115,7 +115,7 @@ for msg in st.session_state.messages:
     else:
         answer = msg["content"]
         sources = msg.get("sources", [])
-        source_tags = "".join([f"<span class='source-tag'>📄 {s}</span>" for s in sources])
+        source_tags = "".join([f"<span class='source-tag'> {s}</span>" for s in sources])
         st.markdown(
             f"<div class='bot-bubble'> {answer}"
             + (f"<br><br>{source_tags}" if source_tags else "")
