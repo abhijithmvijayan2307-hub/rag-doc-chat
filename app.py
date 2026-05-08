@@ -65,7 +65,7 @@ Context:
 
 # Sidebar
 with st.sidebar:
-    st.markdown("<h2 style='font-family:Syne;font-weight:800;'>🧠 DocChat AI</h2>", unsafe_allow_html=True)
+    st.markdown("<h2 style='font-family:Syne;font-weight:800;'> DocChat AI</h2>", unsafe_allow_html=True)
     st.markdown("<p style='color:#666;font-size:0.85rem;'>Upload documents, ask anything.</p>", unsafe_allow_html=True)
     st.divider()
 
@@ -76,7 +76,7 @@ with st.sidebar:
     )
 
     if uploaded_files:
-        if st.button("⚡ Index Documents"):
+        if st.button(" Index Documents"):
             save_dir = "./docs"
             os.makedirs(save_dir, exist_ok=True)
             with st.spinner("Indexing your documents..."):
@@ -88,7 +88,7 @@ with st.sidebar:
                     st.session_state.vectorstore = vs
                     st.session_state.chain = build_chain(vs)
                     st.session_state.messages = []
-                    st.success(f"✅ {len(uploaded_files)} file(s) indexed!")
+                    st.success(f" {len(uploaded_files)} file(s) indexed!")
 
     st.divider()
 
@@ -99,7 +99,7 @@ with st.sidebar:
 
     st.divider()
 
-    if st.button("🗑️ Clear Chat"):
+    if st.button(" Clear Chat"):
         st.session_state.messages = []
         st.rerun()
 
@@ -111,13 +111,13 @@ st.markdown("<p class='subtitle'>Ask questions about your uploaded documents</p>
 # Display chat history
 for msg in st.session_state.messages:
     if msg["role"] == "user":
-        st.markdown(f"<div class='user-bubble'>🧑 {msg['content']}</div>", unsafe_allow_html=True)
+        st.markdown(f"<div class='user-bubble'> {msg['content']}</div>", unsafe_allow_html=True)
     else:
         answer = msg["content"]
         sources = msg.get("sources", [])
         source_tags = "".join([f"<span class='source-tag'>📄 {s}</span>" for s in sources])
         st.markdown(
-            f"<div class='bot-bubble'>🤖 {answer}"
+            f"<div class='bot-bubble'> {answer}"
             + (f"<br><br>{source_tags}" if source_tags else "")
             + "</div>",
             unsafe_allow_html=True
@@ -126,10 +126,10 @@ for msg in st.session_state.messages:
 # Chat input
 if prompt := st.chat_input("Ask a question about your documents..."):
     if not st.session_state.chain:
-        st.warning("⚠️ Please upload and index documents first using the sidebar.")
+        st.warning(" Please upload and index documents first using the sidebar.")
     else:
         st.session_state.messages.append({"role": "user", "content": prompt})
-        st.markdown(f"<div class='user-bubble'>🧑 {prompt}</div>", unsafe_allow_html=True)
+        st.markdown(f"<div class='user-bubble'> {prompt}</div>", unsafe_allow_html=True)
 
         with st.spinner("Thinking..."):
             result = st.session_state.chain.invoke({"input": prompt})
